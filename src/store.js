@@ -120,6 +120,26 @@ export class Store {
       .get(...ids)
     if (row) return JSON.parse(row.raw, BufferJSON.reviver)
   }
+  stickerOriginals(hash) {
+    const rows = this.db.prepare(
+      "SELECT raw FROM messages WHERE kind='stickerMessage' AND instr(raw,?)>0 ORDER BY ts DESC"
+    )
+    const sources = new Map()
+    for (const { raw } of rows.iterate(hash)) {
+      const message = proto.WebMessageInfo.fromObject(
+        JSON.parse(raw, BufferJSON.reviver)
+      )
+      const sticker = normalizeMessageContent(message.message)?.stickerMessage
+      if (
+        !sticker?.fileSha256 ||
+        Buffer.from(sticker.fileSha256).toString('base64') !== hash
+      ) continue
+      const path = sticker.directPath || sticker.url
+      if (path && !sources.has(path)) sources.set(path, sticker)
+      if (sources.size === 3) break
+    }
+    return sources.values()
+  }
   setReadState(jid, unread, time) {
     this.writeReadState.run({ jid, unread: Number(unread), observed: time })
   }

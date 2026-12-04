@@ -87,6 +87,8 @@ Pedí **«Consultá el estado de mi WhatsApp»**. Si es la primera vinculación,
 | Reaccioná con ❤️ a este mensaje | `reaccionar` |
 | Mandá este audio, video o PDF | `enviar_audio`, `enviar_video`, `enviar_pdf` |
 | Mandá esta foto o GIF como sticker | `enviar_sticker` |
+| Mostrame mis stickers favoritos | `listar_stickers_favoritos` |
+| Mandale el sticker 3 de esa lista a Ana | `enviar_sticker_favorito` |
 | Creá una encuesta en el grupo | `crear_encuesta` |
 | Fijá, silenciá o archivá este chat | `fijar_chat`, `silenciar_chat`, `archivar_chat` |
 | Marcá el chat como leído | `marcar_chat_leido` |
@@ -120,6 +122,14 @@ Para quitar tu reacción usá `"emoji":""`. Para una encuesta pasá la pregunta 
 `fijar_chat`, `archivar_chat`, `marcar_chat_leido` y `silenciar_chat` aceptan `activar: false` para revertir la acción. Para silenciar elegí `duracion` entre `8h` (por defecto), `7d` y `siempre`.
 
 ### Stickers y archivos
+
+Pedí **«Mostrame mis stickers favoritos»** para ver los que guardaste con ⭐ en WhatsApp. La primera página trae seis miniaturas numeradas. Podés pedir «Mostrame los siguientes» y después **«Mandale el 3 a Ana»** o elegir un grupo. El envío usa el `id_favorito` de la galería que viste y conserva la animación del WebP original.
+
+La lista admite `offset` y `limite`, con hasta ocho miniaturas por página. Con `vista_previa: false` podés consultar hasta 200 entradas por página sin descargar imágenes. Los favoritos cuyo archivo ya no se puede recuperar siguen en la lista. Los stickers Lottie figuran en el catálogo y el envío admite WebP estático o animado.
+
+```json
+{"accion":"enviar_sticker_favorito","chat":"<id del chat>","id_favorito":"<id devuelto por la lista>"}
+```
 
 Para enviar un sticker, pasá la ruta absoluta de una imagen PNG, JPEG, WebP o GIF en `archivo`. El MCP la adapta a 512 × 512 con margen transparente cuando hace falta y conserva la animación de GIF y WebP de hasta 10 segundos. Para reutilizar un sticker recibido, pedí `leer_adjunto` con su chat e ID y usá la ruta devuelta en el envío al nuevo destinatario.
 

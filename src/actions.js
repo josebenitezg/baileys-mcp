@@ -37,6 +37,10 @@ const descriptions = {
     'Reacciona al mensaje id en chat con emoji. Para quitar tu reacción enviá emoji vacío.',
   enviar_sticker:
     'Envía archivo WebP o convierte una imagen PNG, JPEG o GIF a sticker. Acepta animación de hasta 10 segundos.',
+  listar_stickers_favoritos:
+    'Lista tus stickers guardados en Favoritos, del más reciente al más antiguo. Incluye miniaturas numeradas (6 por defecto, hasta 8 por página). Acepta limite, offset y vista_previa=false.',
+  enviar_sticker_favorito:
+    'Envía un favorito a chat. Usá el id_favorito correspondiente al número de la galería que vio el usuario. id opcional para citar un mensaje.',
   enviar_audio:
     'Envía archivo de audio local a chat. nota_de_voz opcional para Ogg/Opus.',
   enviar_video:
@@ -63,6 +67,8 @@ export const inputSchema = z
     consulta: z.string().max(1024).optional(),
     chat: z.string().optional(),
     archivo: z.string().optional(),
+    id_favorito: z.string().min(1).max(100).optional(),
+    vista_previa: z.boolean().optional(),
     texto: z.string().max(65536).optional(),
     id: z.string().min(1).optional(),
     emoji: z.string().max(64).optional(),
@@ -117,7 +123,7 @@ function required(value, field) {
   return value
 }
 
-async function messageBody(action, input, original) {
+async function messageBody(action, input, original, favorites) {
   switch (action) {
     case 'enviar_texto':
       return { text: required(input.texto, 'texto') }
@@ -125,6 +131,8 @@ async function messageBody(action, input, original) {
       return outgoingImage(required(input.archivo, 'archivo'), input.texto)
     case 'enviar_sticker':
       return outgoingSticker(required(input.archivo, 'archivo'))
+    case 'enviar_sticker_favorito':
+      return favorites.forSending(required(input.id_favorito, 'id_favorito'))
     case 'enviar_audio':
     case 'enviar_video':
     case 'enviar_pdf':
@@ -242,6 +250,7 @@ export async function execute(session, input) {
       'WhatsApp está ' + session.state + '. Usá vincular o estado.'
     )
   const store = session.store
+  if (accion === 'listar_stickers_favoritos') return session.favorites.list(input)
   if (accion === 'api') {
     if (!Object.hasOwn(socket, metodo) || typeof socket[metodo] !== 'function')
       throw new Error('Método no disponible en este socket.')
@@ -295,7 +304,7 @@ export async function execute(session, input) {
   const original = id ? store.raw({ remoteJid: jid, id }) : undefined
   if (id && !original)
     throw new Error('Ese ID de mensaje no figura en el chat sincronizado.')
-  const body = await messageBody(accion, input, original)
+  const body = await messageBody(accion, input, original, session.favorites)
   if (body) {
     const options =
       original && accion !== 'reaccionar' ? { quoted: original } : {}

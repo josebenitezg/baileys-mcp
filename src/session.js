@@ -15,6 +15,7 @@ import QRCode from 'qrcode'
 import pino from 'pino'
 import { dataDir, pairingPage, qrPath } from './paths.js'
 import { Store } from './store.js'
+import { FavoriteStickers, loadFavorites } from './favorite-stickers.js'
 
 function authState(db) {
   db.exec(
@@ -143,6 +144,14 @@ export class Session {
       getMessage: async (key) => this.store?.raw(key)?.message
     })
     this.socket = socket
+    const keys = this.auth.keys
+    this.favorites = new FavoriteStickers(
+      () => loadFavorites(socket, keys),
+      (hash) =>
+        this.socket === socket && this.store
+          ? this.store.stickerOriginals(hash)
+          : []
+    )
     socket.ev.on('creds.update', () => {
       if (generation === this.generation) this.auth.saveCreds()
     })
@@ -169,6 +178,7 @@ export class Session {
         if (connection === 'close') {
           this.qrNonce = null
           this.socket = null
+          this.favorites = null
           this.lastCode = lastDisconnect?.error?.output?.statusCode
           const {
             loggedOut,
