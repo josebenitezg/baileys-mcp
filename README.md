@@ -1,6 +1,10 @@
-# Baileys MCP para Codex y Claude
+# Baileys MCP para WhatsApp
 
-Conectá WhatsApp con **Claude Desktop, Claude Code o Codex** mediante una sola herramienta MCP, `whatsapp`. Los tres clientes usan [Baileys](https://github.com/WhiskeySockets/Baileys) y comparten la sesión local del mismo usuario. Si ya vinculaste WhatsApp desde Codex, podés usarlo desde Claude con el mismo dispositivo vinculado.
+[![Claude](docs/logos/claude.svg)](#claude-desktop-macos) [![ChatGPT](docs/logos/chatgpt.svg)](#chatgpt) [![Grok](docs/logos/grok.svg)](#grok-build) [![Gemini](docs/logos/gemini.svg)](#gemini-cli)
+
+Buscá un contacto, leé los últimos mensajes de un grupo o mandá una foto desde tu asistente. Una sola herramienta, `whatsapp`, usa [Baileys](https://github.com/WhiskeySockets/Baileys) para ejecutar esas acciones con tu sesión de WhatsApp.
+
+**Claude Desktop, Claude Code, Codex, Grok Build y Gemini CLI** pueden iniciar el servidor en tu computadora mediante MCP por `stdio`. Si ya vinculaste WhatsApp, todos los clientes que corran con el mismo usuario y directorio de datos comparten esa sesión. **ChatGPT web** puede conectarse por Secure MCP Tunnel en los espacios de trabajo que admitan servidores MCP personalizados.
 
 ## Instalación
 
@@ -29,13 +33,45 @@ La herramienta queda disponible en tus proyectos. Podés ver la conexión desde 
 codex mcp add whatsapp -- "$(command -v node)" "$PWD/src/mcp.js"
 ```
 
+### Grok Build
+
+Desde la carpeta del repo, registrá el servidor en la terminal de Grok Build y comprobá que descubre la herramienta `whatsapp`.
+
+```sh
+grok mcp add --scope user whatsapp -- "$(command -v node)" "$PWD/src/mcp.js"
+grok mcp list-tools whatsapp
+```
+
+[Guía de MCP de Grok Build](https://github.com/xai-org/grok-build/blob/main/crates/codegen/xai-grok-pager/docs/user-guide/07-mcp-servers.md)
+
+### Gemini CLI
+
+Registrá el servidor para tu usuario. El listado debe mostrar `whatsapp` con el estado `Connected`.
+
+```sh
+gemini mcp add --scope user --transport stdio whatsapp "$(command -v node)" "$PWD/src/mcp.js"
+gemini mcp list
+```
+
+[Guía de MCP de Gemini CLI](https://geminicli.com/docs/tools/mcp-server/)
+
+### ChatGPT
+
+Para usar WhatsApp desde **ChatGPT web**, necesitás acceso a servidores MCP personalizados en tu espacio de trabajo y a **Secure MCP Tunnel** en OpenAI Platform.
+
+1. Creá un túnel en OpenAI Platform y asocialo al espacio de trabajo de ChatGPT.
+2. En la computadora donde corre Baileys, configurá el `tunnel-client` oficial con el ID del túnel, su clave de ejecución y el transporte `stdio`. Usá como comando la ruta que devuelve `command -v node` y como argumento la ruta absoluta a `src/mcp.js`. Mantené el cliente del túnel en ejecución.
+3. En ChatGPT, agregá un servidor MCP personalizado, elegí **Tunnel**, seleccioná el túnel y pedí «Consultá el estado de mi WhatsApp».
+
+[Configuración de Secure MCP Tunnel](https://developers.openai.com/api/docs/guides/secure-mcp-tunnels) · [Servidores MCP personalizados en ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+
 ### Vincular WhatsApp
 
 Pedí **«Consultá el estado de mi WhatsApp»**. Si es la primera vinculación, pedí **«Vinculá mi WhatsApp»**. En el teléfono abrí **Dispositivos vinculados → Vincular un dispositivo** y escaneá el QR que devuelve la herramienta. También podés abrir la página local que renueva el código automáticamente.
 
 ## Uso
 
-| Pedido en Claude o Codex | Acción |
+| Pedido al asistente | Acción |
 | --- | --- |
 | Buscá el contacto Ana o el chat Equipo | `buscar_contactos`, `buscar_chats` |
 | Mostrame mis grupos | `listar_grupos` |
