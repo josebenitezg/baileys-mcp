@@ -1,3 +1,4 @@
+#!/usr/bin/env node
 import { request } from 'node:http'
 import { mkdirSync, openSync, closeSync } from 'node:fs'
 import { join } from 'node:path'

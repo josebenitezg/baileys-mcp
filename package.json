@@ -1,6 +1,6 @@
 {
   "name": "whatsapp-local-mcp",
-  "version": "1.2.0",
+  "version": "1.3.0",
   "private": true,
   "type": "module",
   "engines": {
@@ -19,5 +19,12 @@
     "qrcode": "1.5.4",
     "sharp": "0.35.6",
     "zod": "4.6.7"
-  }
+  },
+  "bin": {
+    "baileys-whatsapp-mcp": "src/mcp.js"
+  },
+  "files": [
+    "src",
+    "scripts/install-claude-desktop.js"
+  ]
 }

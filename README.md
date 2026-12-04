@@ -1,12 +1,31 @@
 # Baileys MCP para WhatsApp
 
-[![Claude](docs/logos/claude.svg)](#claude-desktop-macos) [![ChatGPT](docs/logos/chatgpt.svg)](#chatgpt) [![Grok](docs/logos/grok.svg)](#grok-build) [![Gemini](docs/logos/gemini.svg)](#gemini-cli)
+## Instalá el MCP en tu asistente
+
+[![Claude](docs/logos/claude.svg)](https://josebenitezg.github.io/baileys-mcp/?cliente=claude&abrir=1) [![ChatGPT](docs/logos/chatgpt.svg)](https://josebenitezg.github.io/baileys-mcp/?cliente=chatgpt&abrir=1) [![Grok](docs/logos/grok.svg)](https://josebenitezg.github.io/baileys-mcp/?cliente=grok&abrir=1) [![Gemini](docs/logos/gemini.svg)](https://josebenitezg.github.io/baileys-mcp/?cliente=gemini&abrir=1)
+
+[Codex](https://josebenitezg.github.io/baileys-mcp/?cliente=codex&abrir=1) · [Claude Code](https://josebenitezg.github.io/baileys-mcp/?cliente=claude-code&abrir=1) · [VS Code](https://josebenitezg.github.io/baileys-mcp/?cliente=vscode&abrir=1) · [Cursor](https://josebenitezg.github.io/baileys-mcp/?cliente=cursor&abrir=1) · [Otro cliente MCP](https://josebenitezg.github.io/baileys-mcp/?cliente=otro)
+
+Elegí tu asistente desde tu computadora. En Codex y Claude revisá el prompt y envialo. Grok Build (Agents Window), Cursor y VS Code abren el registro del servidor. En Gemini CLI, abrí el lanzador de macOS o copiá el comando a tu terminal. Cada botón también te deja copiar el prompt para usarlo en una sesión local. La primera vez, escaneá el QR desde WhatsApp.
+
+**Claude Desktop** también admite la [extensión descargable](https://github.com/josebenitezg/baileys-mcp/releases/download/v1.3.0/Baileys-WhatsApp.mcpb). En **ChatGPT web**, el botón abre Codex para preparar el túnel y guiarte en la autorización de tu espacio.
+
+<details>
+<summary>Copiar el prompt desde GitHub</summary>
+
+```text
+Instalá y configurá https://github.com/josebenitezg/baileys-mcp en mi computadora para el cliente MCP que estoy usando. Seguí las instrucciones de ese cliente en el README. Verificá Node.js 24 o posterior, instalá las dependencias necesarias y registrá el servidor whatsapp para mi usuario. Reutilizá la instalación si ya existe y conservá mis otras herramientas. Comprobá que podés ejecutar estado. Si falta vincular mi teléfono, ejecutá vincular y mostrame el QR local.
+```
+
+</details>
 
 Buscá un contacto, leé los últimos mensajes de un grupo o mandá una foto desde tu asistente. Una sola herramienta, `whatsapp`, usa [Baileys](https://github.com/WhiskeySockets/Baileys) para ejecutar esas acciones con tu sesión de WhatsApp.
 
 **Claude Desktop, Claude Code, Codex, Grok Build y Gemini CLI** pueden iniciar el servidor en tu computadora mediante MCP por `stdio`. Si ya vinculaste WhatsApp, todos los clientes que corran con el mismo usuario y directorio de datos comparten esa sesión. **ChatGPT web** puede conectarse por Secure MCP Tunnel en los espacios de trabajo que admitan servidores MCP personalizados.
 
-## Instalación
+<a id="instalación"></a>
+
+## Instalación manual
 
 Requiere Node.js 24 o posterior. Cloná el repo en la computadora donde vas a usar el asistente y ejecutá `npm ci` desde la carpeta del proyecto. Luego seguí los pasos de tu cliente.
 

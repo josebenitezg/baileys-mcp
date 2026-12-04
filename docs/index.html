@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Instalar Baileys MCP para WhatsApp</title>
+<link rel="stylesheet" href="install.css">
+<main>
+  <header><a href="https://github.com/josebenitezg/baileys-mcp">Baileys MCP ↗ GitHub</a></header>
+  <h1>Conectá WhatsApp a tu asistente</h1>
+  <p>Usá tu computadora con macOS o Linux y Node.js 24 o posterior. La primera vinculación se completa escaneando un QR en WhatsApp.</p>
+  <nav id="clients" aria-label="Elegí tu asistente"></nav>
+  <section id="setup" hidden>
+    <h2 id="title"></h2>
+    <p id="note"></p>
+    <div class="actions">
+      <a class="primary" id="open" hidden></a>
+      <a id="bundle" hidden>Instalar extensión de Claude (.mcpb)</a>
+      <button id="copy-command" hidden>Copiar comando de terminal</button>
+      <button id="copy-prompt">Copiar prompt</button>
+    </div>
+    <p id="status" role="status"></p>
+    <details id="command-details" hidden><summary>Comando de terminal</summary><pre id="command" tabindex="0"></pre></details>
+    <details><summary>Prompt de instalación</summary><pre id="prompt" tabindex="0"></pre></details>
+    <details id="config-details" hidden><summary>Configuración del servidor</summary><pre id="config" tabindex="0"></pre></details>
+    <p id="download-row" hidden><a id="download">Descargar el lanzador para macOS (.zip)</a></p>
+  </section>
+  <footer><a href="https://github.com/josebenitezg/baileys-mcp#instalación-manual">Ver instrucciones manuales</a></footer>
+  <noscript><p>Activá JavaScript para abrir tu asistente con el prompt precargado. La instalación manual está disponible en GitHub.</p></noscript>
+</main>
+<script type="module" src="install.js"></script>
+</html>
