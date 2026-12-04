@@ -122,6 +122,10 @@ export class Session {
         .digest('hex')
         .slice(0, 24)
       this.store = new Store(join(dataDir, 'chats-' + account + '.sqlite'))
+      this.store.restoreReadState().catch(() => {
+        // Expired bootstrap media is optional. Live chat updates still populate the filter.
+        console.error('Historial de lectura previo no disponible. Se usarán las actualizaciones de WhatsApp.')
+      })
     }
     return this.store
   }

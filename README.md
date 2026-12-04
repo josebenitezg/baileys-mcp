@@ -74,6 +74,9 @@ Pedí **«Consultá el estado de mi WhatsApp»**. Si es la primera vinculación,
 | Pedido al asistente | Acción |
 | --- | --- |
 | Buscá el contacto Ana o el chat Equipo | `buscar_contactos`, `buscar_chats` |
+| Mostrame mis chats recientes con el último mensaje | `listar_chats` |
+| ¿Qué chats tengo sin leer? | `listar_chats` con `solo_no_leidos: true` |
+| ¿Quién me escribió y todavía no le contesté? | `listar_chats` con `sin_responder: true` |
 | Mostrame mis grupos | `listar_grupos` |
 | Leé los últimos mensajes de este grupo | `leer_mensajes` |
 | Buscá los mensajes que mencionan «reunión» | `buscar_mensajes` |
@@ -81,7 +84,13 @@ Pedí **«Consultá el estado de mi WhatsApp»**. Si es la primera vinculación,
 | Enviá esta foto a Ana con el pie «Ya llegamos» | `enviar_imagen` |
 | Mostrame esta imagen o pasame este audio para transcribir | `leer_adjunto` |
 | Guardá este PDF o video en mi Mac | `descargar_adjunto` |
-| Consultá los participantes del grupo o creá una encuesta | `api` |
+| Reaccioná con ❤️ a este mensaje | `reaccionar` |
+| Mandá este audio, video o PDF | `enviar_audio`, `enviar_video`, `enviar_pdf` |
+| Mandá esta foto o GIF como sticker | `enviar_sticker` |
+| Creá una encuesta en el grupo | `crear_encuesta` |
+| Fijá, silenciá o archivá este chat | `fijar_chat`, `silenciar_chat`, `archivar_chat` |
+| Marcá el chat como leído | `marcar_chat_leido` |
+| Consultá los participantes del grupo | `api` con `groupMetadata` |
 | Mostrame las operaciones disponibles | `ayuda` |
 
 Para enviar, buscá primero el destinatario y usá el ID de WhatsApp que devuelve la búsqueda. También se aceptan números con código de país. Si varias personas o grupos comparten nombre, elegí el ID correcto. Para citar un mensaje, pasá su `id` junto con `chat`. Las búsquedas admiten `consulta`, `limite` y `offset`. Las lecturas cubren el historial que WhatsApp sincronizó con el dispositivo.
@@ -91,6 +100,34 @@ Para enviar, buscá primero el destinatario y usá el ID de WhatsApp que devuelv
 ```
 
 `leer_adjunto` recibe `chat` e `id`, guarda los bytes originales y devuelve la ruta absoluta y el MIME. También entrega bloques MCP de imagen o audio hasta 4 MiB. Para videos, documentos y archivos más grandes devuelve una referencia al archivo local. La interpretación y la transcripción dependen del cliente que recibe el adjunto. La descarga depende de que WhatsApp o el teléfono todavía tengan el archivo.
+
+### Chats, reacciones y encuestas
+
+`listar_chats` y `buscar_chats` devuelven la vista previa del último mensaje y ordenan por actividad. `solo_no_leidos` incluye los mensajes pendientes de lectura y los chats marcados manualmente como no leídos. `sin_responder` muestra conversaciones individuales donde el último mensaje es de la otra persona. Podés combinar ambos filtros. Leer el historial desde el MCP conserva el estado de lectura en WhatsApp.
+
+En una instalación anterior, el MCP recupera las marcas que sigan disponibles en la sincronización inicial y aplica los cambios que reciba de WhatsApp. El campo `lectura_actualizada` indica cuándo se observó el estado (tiempo Unix, en segundos). Si el estado de un chat aún es desconocido, `sin_leer` vale `null` y el filtro lo omite.
+
+```json
+{"accion":"reaccionar","chat":"<id del chat>","id":"<id del mensaje>","emoji":"❤️"}
+```
+
+Para quitar tu reacción usá `"emoji":""`. Para una encuesta pasá la pregunta en `texto` y entre 2 y 12 respuestas distintas en `opciones`. Por defecto admite un voto por persona. Con `multiple: true` permite seleccionar varias opciones.
+
+```json
+{"accion":"crear_encuesta","chat":"<id del grupo>","texto":"¿Qué día nos juntamos?","opciones":["Viernes","Sábado"]}
+```
+
+`fijar_chat`, `archivar_chat`, `marcar_chat_leido` y `silenciar_chat` aceptan `activar: false` para revertir la acción. Para silenciar elegí `duracion` entre `8h` (por defecto), `7d` y `siempre`.
+
+### Stickers y archivos
+
+Para enviar un sticker, pasá la ruta absoluta de una imagen PNG, JPEG, WebP o GIF en `archivo`. El MCP la adapta a 512 × 512 con margen transparente cuando hace falta y conserva la animación de GIF y WebP de hasta 10 segundos. Para reutilizar un sticker recibido, pedí `leer_adjunto` con su chat e ID y usá la ruta devuelta en el envío al nuevo destinatario.
+
+```json
+{"accion":"enviar_sticker","chat":"<id del grupo>","archivo":"/ruta/al/michi.gif"}
+```
+
+`enviar_audio`, `enviar_video` y `enviar_pdf` también aceptan `archivo` como ruta absoluta. Para enviar Ogg/Opus como nota de voz, agregá `nota_de_voz: true`. Los videos y PDFs admiten un pie en `texto`. El PDF conserva su nombre original.
 
 ### API de Baileys
 
