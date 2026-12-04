@@ -1,0 +1,9 @@
+node_modules/
+.DS_Store
+.env*
+*.sqlite*
+*.sock
+auth/
+data/
+vincular.html
+qr*.png
