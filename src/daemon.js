@@ -9,7 +9,7 @@ import { Session } from './session.js'
 process.umask(0o077)
 mkdirSync(dataDir, { recursive: true, mode: 0o700 })
 chmodSync(dataDir, 0o700)
-// Kernel-released lock prevents parallel Codex processes from owning the same WhatsApp session.
+// Kernel-released lock prevents parallel MCP clients from owning the same WhatsApp session.
 const lock = new DatabaseSync(join(dataDir, 'service-lock.sqlite'))
 try {
   lock.exec('BEGIN EXCLUSIVE')

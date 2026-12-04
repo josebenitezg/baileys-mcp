@@ -1,21 +1,41 @@
-# Baileys MCP para Codex
+# Baileys MCP para Codex y Claude
 
-Una sola herramienta MCP, `whatsapp`, conecta Codex con tu cuenta de WhatsApp mediante [Baileys](https://github.com/WhiskeySockets/Baileys). Corre en tu computadora y comparte la misma sesión entre los chats de Codex.
+Conectá WhatsApp con **Claude Desktop, Claude Code o Codex** mediante una sola herramienta MCP, `whatsapp`. Los tres clientes usan [Baileys](https://github.com/WhiskeySockets/Baileys) y comparten la sesión local del mismo usuario. Si ya vinculaste WhatsApp desde Codex, podés usarlo desde Claude con el mismo dispositivo vinculado.
 
 ## Instalación
 
-Requiere macOS o Linux, Node.js 24 o posterior y Codex CLI. Desde la carpeta del proyecto ejecutá estos comandos.
+Requiere Node.js 24 o posterior. Cloná el repo en la computadora donde vas a usar el asistente y ejecutá `npm ci` desde la carpeta del proyecto. Luego seguí los pasos de tu cliente.
+
+### Claude Desktop (macOS)
 
 ```sh
-npm ci
+npm run setup:claude-desktop
+```
+
+El comando agrega `whatsapp` a `~/Library/Application Support/Claude/claude_desktop_config.json` con las rutas absolutas de Node y del servidor. Conserva las otras herramientas y preferencias. Si Claude Desktop estaba abierto, cerralo por completo con **⌘Q** y volvé a abrirlo.
+
+### Claude Code (macOS o Linux)
+
+```sh
+claude mcp add --transport stdio --scope user whatsapp -- "$(command -v node)" "$PWD/src/mcp.js"
+claude mcp get whatsapp
+```
+
+La herramienta queda disponible en tus proyectos. Podés ver la conexión desde `/mcp`. [Documentación de Claude Code](https://code.claude.com/docs/en/mcp)
+
+### Codex (macOS o Linux)
+
+```sh
 codex mcp add whatsapp -- "$(command -v node)" "$PWD/src/mcp.js"
 ```
 
-En Codex pedí «Vinculá mi WhatsApp». Abrí **Dispositivos vinculados → Vincular un dispositivo** en el teléfono y escaneá el QR. La acción devuelve la imagen y la ruta de una página local que actualiza el QR automáticamente. WhatsApp conserva el control de los dispositivos vinculados.
+### Vincular WhatsApp
+
+Pedí **«Consultá el estado de mi WhatsApp»**. Si es la primera vinculación, pedí **«Vinculá mi WhatsApp»**. En el teléfono abrí **Dispositivos vinculados → Vincular un dispositivo** y escaneá el QR que devuelve la herramienta. También podés abrir la página local que renueva el código automáticamente.
 
 ## Uso
 
-| Pedido en Codex | Acción |
+| Pedido en Claude o Codex | Acción |
 | --- | --- |
 | Buscá el contacto Ana o el chat Equipo | `buscar_contactos`, `buscar_chats` |
 | Mostrame mis grupos | `listar_grupos` |
@@ -50,7 +70,7 @@ Para mandar archivos con `sendMessage`, Baileys acepta un contenido como `{"docu
 
 El servidor MCP usa stdio. Un proceso local mantiene la conexión de WhatsApp y atiende por un socket Unix en un directorio privado de tu usuario. Arranca al usar la herramienta y recupera la sesión tras reiniciarse. Las credenciales, el historial SQLite por cuenta, los adjuntos y la página de vinculación viven en `~/.local/share/baileys-mcp/`. Podés elegir otra ubicación con `BAILEYS_DATA_DIR`. El QR se retira al completar la vinculación.
 
-Para desvincular la cuenta, quitá el dispositivo desde WhatsApp. Para quitar la herramienta de Codex, ejecutá `codex mcp remove whatsapp`. Los archivos que ya descargaste permanecen en tu computadora.
+Para desvincular la cuenta, quitá el dispositivo desde WhatsApp. Para quitar la herramienta de Claude Code, ejecutá `claude mcp remove --scope user whatsapp`. En Claude Desktop, quitá la entrada `whatsapp` de `mcpServers` y reiniciá la app. En Codex, ejecutá `codex mcp remove whatsapp`. Los archivos que ya descargaste permanecen en tu computadora.
 
 ## Pruebas
 

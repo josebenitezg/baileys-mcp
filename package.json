@@ -8,6 +8,7 @@
   },
   "scripts": {
     "start": "node src/mcp.js",
+    "setup:claude-desktop": "node scripts/install-claude-desktop.js \"$(command -v node)\"",
     "test": "node --test"
   },
   "dependencies": {

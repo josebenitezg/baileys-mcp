@@ -89,10 +89,10 @@ export class Session {
         '">'
       : '<p>' +
         ({
-          conectado: 'WhatsApp está vinculado. Podés volver a Codex.',
+          conectado: 'WhatsApp está vinculado. Ya podés usarlo desde tu asistente.',
           conectando: 'Conectando con WhatsApp…',
           reconectando: 'Restableciendo la conexión…',
-          desconectado: 'Usá la acción vincular en Codex para pedir un QR.'
+          desconectado: 'Usá la acción vincular en tu asistente para pedir un QR.'
         }[state] || 'Esperando a WhatsApp…') +
         '</p>'
     replace(
@@ -101,7 +101,7 @@ export class Session {
         (state === 'conectado'
           ? ''
           : '<meta http-equiv="refresh" content="3">') +
-        '<title>Vincular WhatsApp</title><style>body{font:18px system-ui;margin:8vh auto;padding:0 24px;max-width:580px;color:#17241e}img{width:min(100%,420px);height:auto;image-rendering:pixelated}</style><h1>WhatsApp en Codex</h1>' +
+        '<title>Vincular WhatsApp</title><style>body{font:18px system-ui;margin:8vh auto;padding:0 24px;max-width:580px;color:#17241e}img{width:min(100%,420px);height:auto;image-rendering:pixelated}</style><h1>Vincular WhatsApp</h1>' +
         body +
         '</html>'
     )

@@ -26,7 +26,7 @@ const descriptions = {
   enviar_imagen:
     'Envía una foto local a un contacto o grupo. Requiere chat y archivo (ruta absoluta). texto es el pie de foto e id permite citar.',
   leer_adjunto:
-    'Entrega a Codex el adjunto original por chat e id. Incluye contenido MCP para imágenes y audio de hasta 4 MiB. Otros tamaños y formatos incluyen el archivo local.',
+    'Entrega al cliente MCP el adjunto original por chat e id. Incluye contenido MCP para imágenes y audio de hasta 4 MiB. Otros tamaños y formatos incluyen el archivo local.',
   descargar_adjunto:
     'Descarga el adjunto de chat e id a un archivo privado local.',
   api: 'Llama a un método del socket Baileys con metodo y argumentos posicionales. Consultar ayuda para su firma.'
